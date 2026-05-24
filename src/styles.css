@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-dark: #0A0A0A;
+  --bg-light: #FFFFFF; /* Blanco principal */
+  --bg-alt: #F9F9F9;   /* Gris ultra claro para separar la sección de productos */
+  --accent-orange: #FF5722;
+  --text-light: #F5F5F5;
+  --text-dark: #121212; /* Negro para textos principales */
+  --text-muted: #555555; /* Gris oscuro para subtítulos */
+}
+
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif; /* Tipografías limpias y legibles */
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  margin: 0;
+  padding: 0;
+}

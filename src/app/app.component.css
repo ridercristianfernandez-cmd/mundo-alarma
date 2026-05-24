@@ -1,0 +1,311 @@
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   HERO SECTION Y NAVEGACIÓN
+   ========================================= */
+.hero-section {
+  min-height: 100vh; /* Ocupa la pantalla completa */
+  background-color: var(--bg-light); /* Fondo blanco */
+  display: flex;
+  flex-direction: column;
+  padding: 0 5%;
+  box-sizing: border-box;
+}
+
+/* --- Barra Superior --- */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* Borde sutil oscuro */
+}
+
+/* --- Logo --- */
+.logo-container {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 12px;
+}
+
+.logo-img {
+  height: 48px;
+  width: auto;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.logo-container:hover .logo-img {
+  transform: scale(1.05);
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+  color: var(--text-dark) !important; /* Texto MUNDO en negro */
+}
+
+.text-orange {
+  color: var(--accent-orange) !important;
+}
+
+/* --- Enlaces (Productos, Servicios) --- */
+.links {
+  display: flex;
+  gap: 30px;
+}
+
+.links a {
+  color: var(--text-dark); /* Textos de los links en negro */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.links a:hover {
+  color: var(--accent-orange);
+}
+
+/* --- Contenido Principal del Hero --- */
+.hero-content {
+  margin: auto 0;
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text-dark); /* Título en negro */
+}
+
+.subtitle {
+  color: var(--text-muted); /* Subtítulo en gris oscuro */
+  font-size: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--accent-orange);
+  color: #fff;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e64a19;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   SECCIÓN DE PRODUCTOS
+   ========================================= */
+.products-section {
+  background-color: var(--bg-alt); /* Fondo gris claro para contraste */
+  color: var(--text-dark);
+  padding: 6rem 5%;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  margin-bottom: 4rem;
+}
+
+/* --- Cuadrícula y Tarjetas --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Sombra elegante */
+}
+
+.card-image-placeholder {
+  height: 250px;
+  background-color: #F0F0F0;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+.category {
+  display: block;
+  color: var(--accent-orange);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.card-body h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.btn-text:hover {
+  color: var(--accent-orange);
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO (TABLETS Y MÓVILES)
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  
+  /* --- Navegación --- */
+  /* Mantenemos todo en la misma línea pero ajustamos los espacios */
+  .top-nav {
+    flex-wrap: wrap; /* Permite que los links bajen si no hay espacio */
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.2rem 0;
+  }
+
+  .logo-container {
+    margin-bottom: 0.5rem;
+  }
+
+  .links {
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  /* --- Hero Section --- */
+  .hero-section {
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto 0;
+  }
+
+  /* Ajuste crucial para que las palabras largas no rompan la pantalla */
+  .hero-content h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem); 
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    word-wrap: break-word; /* Permite cortar palabras si la pantalla es extrema */
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 90%; /* Evita que el texto toque los bordes */
+  }
+
+  .btn-primary {
+    width: 100%;
+    max-width: 320px;
+    padding: 1rem; /* Botón un poco más alto para tocar con el dedo */
+  }
+
+  /* --- Sección de Productos --- */
+  .products-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* =========================================
+   AJUSTES EXTREMOS PARA PANTALLAS MUY PEQUEÑAS (iPhone SE, etc.)
+   ========================================= */
+@media screen and (max-width: 480px) {
+  
+  .hero-section {
+    padding: 0 1rem; /* Reducimos el padding para ganar espacio vital */
+  }
+
+  .logo-img {
+    height: 38px; /* Logo más sutil */
+  }
+
+  .logo {
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+  }
+
+  .links {
+    gap: 15px; /* Acercamos los links para que entren bien */
+  }
+
+  .links a {
+    font-size: 0.95rem;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem; /* Forzamos un tamaño seguro para "Complicaciones" */
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+  
+  .card-body h3 {
+    font-size: 1.3rem; /* Títulos de tarjetas más adaptados */
+  }
+}
