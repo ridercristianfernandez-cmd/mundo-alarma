@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tropical Tiki Bar: barras móviles de coctelería para eventos, bodas, 15 años, cumpleaños, despedidas y más.">
+    <title>Tropical Tiki Bar — Barras Móviles de Coctelería para Eventos</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            background: linear-gradient(-45deg, #0a0820, #120e30, #1a1040, #2a1545, #1a1035, #0d1a2a, #0a1a18, #0a0820);
+            background-size: 600% 600%;
+            animation: gradientShift 25s ease infinite;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            background: linear-gradient(-45deg, #e94560, #f9a825, #ff6b35, #00897b, #533483, #e94560);
+            background-size: 600% 600%;
+            animation: gradientShift 25s ease infinite;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-card, .glass-nav, .glass-form, .glass-modal {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-form {
+            background: rgba(0, 0, 0, 0.50);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .glass-light {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-swiper .swiper-pagination-bullet {
+            background: rgba(255,255,255,0.4);
+            width: 10px;
+            height: 10px;
+            transition: all .3s;
+        }
+
+        .hero-swiper .swiper-pagination-bullet-active {
+            background: #f9a825;
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #f9a825, #ff6b35, #e94560);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-alt {
+            background: linear-gradient(135deg, #00e5ff, #00bfa5, #f9a825);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-card {
+            transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s ease;
+            cursor: pointer;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(249, 168, 37, 0.18);
+        }
+
+        .form-input {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 14px;
+            width: 100%;
+            transition: border-color .25s, box-shadow .25s;
+            outline: none;
+        }
+
+        .form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+        .form-input:focus {
+            border-color: #f9a825;
+            box-shadow: 0 0 0 3px rgba(249,168,37,0.15);
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
+        }
+
+        select.form-input { appearance: none; cursor: pointer; }
+        select.form-input option { background: #1a1035; color: #fff; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 6px rgba(249,168,37,0.4); }
+            50% { box-shadow: 0 0 22px rgba(249,168,37,0.7); }
+        }
+
+        .badge-popular { animation: pulseGlow 2.2s ease-in-out infinite; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideLeft { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideRight { from { transform: translateX(-30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes toastIn { from { transform: translateY(-16px) scale(.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+        .animate-fade-in { animation: fadeIn .8s ease-out both; }
+        .animate-slide-up { animation: slideUp .65s ease-out both; }
+        .animate-slide-left { animation: slideLeft .65s ease-out both; }
+        .animate-slide-right { animation: slideRight .65s ease-out both; }
+        .animate-scale-in { animation: scaleIn .5s ease-out both; }
+        .toast { animation: toastIn .35s ease-out both; }
+
+        .shimmer-line {
+            background: linear-gradient(90deg, transparent 0%, rgba(249,168,37,0.08) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .mosaic { display: grid; gap: 10px; }
+        @media (min-width: 768px) {
+            .mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; }
+            .mosaic .m-lg { grid-column: span 2; grid-row: span 2; }
+            .mosaic .m-wide { grid-column: span 2; }
+            .mosaic .m-tall { grid-row: span 2; }
+        }
+        @media (max-width: 767px) {
+            .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+            .mosaic .m-lg { grid-column: span 2; grid-row: span 2; }
+            .mosaic .m-wide { grid-column: span 2; }
+            .mosaic .m-tall { grid-row: span 2; }
+        }
+
+        .mosaic-item {
+            overflow: hidden;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .mosaic-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s cubic-bezier(.4,0,.2,1);
+        }
+
+        .mosaic-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .mosaic-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity .3s;
+            pointer-events: none;
+        }
+
+        .mosaic-item:hover::after { opacity: 1; }
+
+        .mosaic-item .zoom-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+            transition: all .3s;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .mosaic-item:hover .zoom-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #0a0820; }
+        ::-webkit-scrollbar-thumb { background: #f9a825; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff6b35; }
+
+        @keyframes float-wa {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .btn-flotante { animation: float-wa 3s ease-in-out infinite; }
+
+        .package-swiper {
+            width: 100%;
+            height: 180px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .package-swiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .package-swiper .swiper-pagination-bullet {
+            background: rgba(255,255,255,0.55);
+            opacity: 1;
+        }
+
+        .package-swiper .swiper-pagination-bullet-active {
+            background: #f9a825;
+        }
+
+        .promo-badge {
+            background: linear-gradient(135deg, #ff6b35, #f9a825, #e94560);
+            box-shadow: 0 0 0 0 rgba(249,168,37,0.55);
+            animation: promoPulse 1.6s infinite;
+        }
+
+        @keyframes promoPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249,168,37,0.55); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(249,168,37,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249,168,37,0); }
+        }
+
+        .brand-float {
+            animation: brandFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes brandFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+
+        .step-connector {
+            position: relative;
+        }
+
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: calc(100% + 8px);
+            width: calc(100% - 48px);
+            height: 2px;
+            background: linear-gradient(90deg, rgba(249,168,37,0.5), rgba(249,168,37,0.1));
+        }
+
+        @media (max-width: 767px) {
+            .step-connector::after { display: none; }
+        }
+
+        .testimonial-card {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.4);
+        }
+
+        .faq-item {
+            transition: all .3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease, padding .3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-item.active .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-chevron {
+            transition: transform .3s ease;
+        }
+
+        @keyframes tropicalFloat1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(15px, -20px) rotate(5deg); }
+            50% { transform: translate(-10px, -35px) rotate(-3deg); }
+            75% { transform: translate(20px, -15px) rotate(4deg); }
+        }
+
+        @keyframes tropicalFloat2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-20px, -15px) rotate(-5deg); }
+            50% { transform: translate(15px, -30px) rotate(3deg); }
+            75% { transform: translate(-10px, -20px) rotate(-4deg); }
+        }
+
+        @keyframes tropicalFloat3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, -25px) rotate(6deg); }
+            66% { transform: translate(-15px, -10px) rotate(-4deg); }
+        }
+
+        .tropical-float-1 { animation: tropicalFloat1 12s ease-in-out infinite; }
+        .tropical-float-2 { animation: tropicalFloat2 15s ease-in-out infinite; }
+        .tropical-float-3 { animation: tropicalFloat3 10s ease-in-out infinite; }
+
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-overlay img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .back-to-top {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .3s, transform .3s;
+            pointer-events: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f9a825, #ff6b35);
+            transition: width .3s ease;
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .counter-value {
+            display: inline-block;
+            min-width: 2ch;
+        }
+
+        .service-card {
+            transition: transform .3s ease, border-color .3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249,168,37,0.3);
+        }
+
+        .process-step {
+            transition: transform .3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-6px);
+        }
+
+        .process-step:hover .step-icon {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(249,168,37,0.3);
+        }
+
+        .step-icon {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(249,168,37,0.2); }
+            50% { border-color: rgba(249,168,37,0.5); }
+        }
+
+        .glow-border {
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-white overflow-x-hidden">
+
+    <a href="https://wa.me/59160731816?text=Hola,%20vengo%20de%20la%20página%20web%20y%20quisiera%20más%20información%20sobre%20Tropical%20Tiki%20Bar" target="_blank"
+       class="btn-flotante fixed bottom-6 right-6 z-[100] bg-[#25D366] hover:bg-[#1ebd5a] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] transition-colors"
+       aria-label="Contactar por WhatsApp">
+        <iconify-icon icon="mdi:whatsapp" width="34"></iconify-icon>
+    </a>
+
+    <button id="backToTop" class="back-to-top fixed bottom-6 left-6 z-[100] bg-white/10 hover:bg-white/20 backdrop-blur-md text-white w-12 h-12 rounded-full flex items-center justify-center border border-white/10 transition-colors" aria-label="Volver arriba">
+        <iconify-icon icon="lucide:chevron-up" width="22"></iconify-icon>
+    </button>
+
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300" id="mainNav">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <iconify-icon icon="noto:tropical-drink" width="28" class="brand-float"></iconify-icon>
+                <span class="text-lg font-semibold tracking-tight group-hover:text-amber-400 transition-colors">Tropical Tiki Bar</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="nav-link text-sm text-slate-300 hover:text-white transition-colors">Inicio</a>
+                <a href="#paquetes" class="nav-link text-sm text-slate-300 hover:text-white transition-colors">Paquetes</a>
+                <a href="#servicios" class="nav-link text-sm text-slate-300 hover:text-white transition-colors">Lo que ofrecemos</a>
+                <a href="#galeria" class="nav-link text-sm text-slate-300 hover:text-white transition-colors">Galería</a>
+                <a href="#testimonios" class="nav-link text-sm text-slate-300 hover:text-white transition-colors">Testimonios</a>
+                <a href="#cotizacion" class="text-sm font-semibold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 px-5 py-2 rounded-full transition-all shadow-lg shadow-amber-500/20">Solicitar Cotización</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-white p-2 -mr-2" aria-label="Abrir menú">
+                <iconify-icon icon="lucide:menu" width="24" id="menuIcon"></iconify-icon>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-nav absolute top-16 left-0 right-0 border-t border-white/5">
+            <div class="px-6 py-5 flex flex-col gap-3">
+                <a href="#inicio" class="text-sm text-slate-300 hover:text-white py-2 transition-colors mobile-link">Inicio</a>
+                <a href="#paquetes" class="text-sm text-slate-300 hover:text-white py-2 transition-colors mobile-link">Paquetes</a>
+                <a href="#servicios" class="text-sm text-slate-300 hover:text-white py-2 transition-colors mobile-link">Lo que ofrecemos</a>
+                <a href="#galeria" class="text-sm text-slate-300 hover:text-white py-2 transition-colors mobile-link">Galería</a>
+                <a href="#testimonios" class="text-sm text-slate-300 hover:text-white py-2 transition-colors mobile-link">Testimonios</a>
+                <a href="#cotizacion" class="text-sm font-semibold bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2.5 rounded-full text-center mobile-link">Solicitar Cotización</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="relative w-full h-screen min-h-[600px]">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-[5]">
+            <div class="tropical-float-1 absolute top-[15%] left-[8%] text-5xl opacity-20">
+                <iconify-icon icon="mdi:palm-tree" class="text-lime-300"></iconify-icon>
+            </div>
+            <div class="tropical-float-2 absolute top-[25%] right-[10%] text-4xl opacity-15">
+                <iconify-icon icon="mdi:flower-tulip" class="text-pink-300"></iconify-icon>
+            </div>
+            <div class="tropical-float-3 absolute bottom-[30%] left-[15%] text-4xl opacity-15">
+                <iconify-icon icon="mdi:fruit-pineapple" class="text-amber-300"></iconify-icon>
+            </div>
+            <div class="tropical-float-1 absolute bottom-[20%] right-[20%] text-5xl opacity-15" style="animation-delay: -5s;">
+                <iconify-icon icon="mdi:parrot" class="text-emerald-300"></iconify-icon>
+            </div>
+            <div class="tropical-float-2 absolute top-[45%] left-[75%] text-3xl opacity-10" style="animation-delay: -8s;">
+                <iconify-icon icon="mdi:weather-sunny" class="text-yellow-300"></iconify-icon>
+            </div>
+        </div>
+
+        <div class="swiper hero-swiper w-full h-full">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><div class="w-full h-full bg-cover bg-center" style="background-image:url('https://picsum.photos/seed/tiki-bar-cocktails/1920/1080.jpg')"><div class="w-full h-full bg-black/55"></div></div></div>
+                <div class="swiper-slide"><div class="w-full h-full bg-cover bg-center" style="background-image:url('https://picsum.photos/seed/sunset-party-drinks/1920/1080.jpg')"><div class="w-full h-full bg-black/55"></div></div></div>
+                <div class="swiper-slide"><div class="w-full h-full bg-cover bg-center" style="background-image:url('https://picsum.photos/seed/bartender-event-nt/1920/1080.jpg')"><div class="w-full h-full bg-black/55"></div></div></div>
+                <div class="swiper-slide"><div class="w-full h-full bg-cover bg-center" style="background-image:url('https://picsum.photos/seed/tropical-mojito-bar/1920/1080.jpg')"><div class="w-full h-full bg-black/55"></div></div></div>
+            </div>
+            <div class="swiper-pagination !bottom-8"></div>
+        </div>
+
+        <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+            <div class="text-center px-6 max-w-4xl animate-fade-in pointer-events-auto">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-6">
+                    <iconify-icon icon="lucide:sparkles" width="14" class="text-amber-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-amber-200">Barras Móviles de Coctelería</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+                    Tu bar tropical<br>
+                    <span class="gradient-text">donde tú quieras</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Llevamos la experiencia de una barra de coctelería profesional a tu evento.
+                    Tragos exóticos, bartenders expertos y la vibra tropical que tu celebración merece.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#cotizacion" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-semibold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-amber-500/25 text-sm tracking-wide flex items-center gap-2">
+                        <iconify-icon icon="lucide:send" width="16"></iconify-icon> Solicitar Cotización
+                    </a>
+                    <a href="#paquetes" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-medium px-8 py-3.5 rounded-full transition-all text-sm tracking-wide flex items-center gap-2">
+                        <iconify-icon icon="lucide:eye" width="16"></iconify-icon> Ver Paquetes
+                    </a>
+                </div>
+
+                <div class="flex items-center justify-center gap-8 sm:gap-14 mt-14">
+                    <div class="text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-amber-400"><span class="counter-value" data-target="500">0</span>+</div>
+                        <div class="text-[11px] text-slate-400 mt-1">Eventos</div>
+                    </div>
+                    <div class="w-px h-10 bg-white/15"></div>
+                    <div class="text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-amber-400"><span class="counter-value" data-target="30">0</span>+</div>
+                        <div class="text-[11px] text-slate-400 mt-1">Cócteles</div>
+                    </div>
+                    <div class="w-px h-10 bg-white/15"></div>
+                    <div class="text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-amber-400"><span class="counter-value" data-target="15">0</span>+</div>
+                        <div class="text-[11px] text-slate-400 mt-1">Bartenders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 animate-bounce">
+            <span class="text-[10px] text-slate-400 uppercase tracking-widest">Scroll</span>
+            <iconify-icon icon="lucide:chevron-down" width="16" class="text-slate-400"></iconify-icon>
+        </div>
+    </section>
+
+    <section id="proceso" class="py-24 px-6 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:route" width="14" class="text-cyan-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-cyan-300">Cómo funciona</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">Tres pasos para tu <span class="gradient-text-alt">fiesta perfecta</span></h2>
+                <p class="text-slate-400 max-w-xl mx-auto text-base font-light leading-relaxed">Contratar nuestra barra móvil es fácil, rápido y sin complicaciones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="process-step text-center step-connector">
+                    <div class="step-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-500/20 flex items-center justify-center mx-auto mb-5">
+                        <span class="text-2xl font-black gradient-text">1</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Cotiza tu evento</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Cuéntanos sobre tu evento: tipo, fecha, invitados y nosotros armamos la propuesta ideal.</p>
+                </div>
+
+                <div class="process-step text-center step-connector">
+                    <div class="step-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500/20 to-pink-500/10 border border-orange-500/20 flex items-center justify-center mx-auto mb-5">
+                        <span class="text-2xl font-black gradient-text">2</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Personaliza tu barra</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Elige cócteles, decoración y los detalles que harán tu barra única y memorable.</p>
+                </div>
+
+                <div class="process-step text-center">
+                    <div class="step-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500/20 to-emerald-500/10 border border-pink-500/20 flex items-center justify-center mx-auto mb-5">
+                        <span class="text-2xl font-black gradient-text">3</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Disfruta la fiesta</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Nosotros nos encargamos de todo. Tú solo relájate y disfruta con tus invitados. 🍹</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="paquetes" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:gem" width="14" class="text-amber-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-amber-300">Paquetes</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">Elige tu <span class="gradient-text">experiencia</span></h2>
+                <p class="text-slate-400 max-w-xl mx-auto text-base font-light leading-relaxed">Cada paquete incluye barra móvil, hielo, cristalería y garnitures. Personaliza tu celebración sin preocupaciones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col" onclick="openPackageModal('Bodas')">
+                    <div class="package-swiper swiper mb-5">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/bodas-evento-1/800/500.jpg" alt="Bodas 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/bodas-evento-2/800/500.jpg" alt="Bodas 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/bodas-evento-3/800/500.jpg" alt="Bodas 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:heart" width="20" class="text-emerald-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">Bodas</h3>
+                        <p class="text-slate-400 text-xs mt-1">Celebraciones inolvidables</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">$8,500</span><span class="text-slate-400 text-sm"> MXN</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>3 horas de servicio</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>2 bartenders profesionales</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>8 cócteles clásicos</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>4 cócteles tropicales</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>Barra móvil básica</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('Bodas')" class="block text-center py-3 px-4 rounded-xl border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/10 text-sm font-medium transition-all">Elegir este paquete</button>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col" onclick="openPackageModal('15 años')">
+                    <div class="package-swiper swiper mb-5">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/quince-anos-1/800/500.jpg" alt="15 años 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/quince-anos-2/800/500.jpg" alt="15 años 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/quince-anos-3/800/500.jpg" alt="15 años 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:party-popper" width="20" class="text-cyan-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">15 años</h3>
+                        <p class="text-slate-400 text-xs mt-1">Fiesta con estilo</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">$14,900</span><span class="text-slate-400 text-sm"> MXN</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-cyan-400 mt-0.5 shrink-0"></iconify-icon>Ambiente juvenil y moderno</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-cyan-400 mt-0.5 shrink-0"></iconify-icon>Tragos sin alcohol y cocteles</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-cyan-400 mt-0.5 shrink-0"></iconify-icon>Decoración tropical</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('15 años')" class="block text-center py-3 px-4 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 text-sm font-medium transition-all">Elegir este paquete</button>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col relative border-amber-500/30 glow-border" onclick="openPackageModal('Buena llegada')">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
+                        <div class="promo-badge px-5 py-2 rounded-full text-black font-black text-xs sm:text-sm uppercase tracking-widest border-2 border-white/70">
+                            30% OFF JUNIO - JULIO
+                        </div>
+                    </div>
+
+                    <div class="package-swiper swiper mb-5 mt-4">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/buena-llegada-1/800/500.jpg" alt="Buena llegada 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/buena-llegada-2/800/500.jpg" alt="Buena llegada 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/buena-llegada-3/800/500.jpg" alt="Buena llegada 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:sun" width="20" class="text-amber-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">Buena llegada</h3>
+                        <p class="text-slate-400 text-xs mt-1">Bienvenida especial</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">30% OFF</span><span class="text-slate-400 text-sm"> junio-julio</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-amber-400 mt-0.5 shrink-0"></iconify-icon>Recepción elegante</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-amber-400 mt-0.5 shrink-0"></iconify-icon>Cócteles de bienvenida</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-amber-400 mt-0.5 shrink-0"></iconify-icon>Atención personalizada</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('Buena llegada')" class="block text-center py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 text-sm font-black uppercase tracking-wider animate-pulse shadow-[0_0_25px_rgba(249,168,37,0.35)]">
+                        Aprovechar descuento
+                    </button>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col" onclick="openPackageModal('Cumpleaños')">
+                    <div class="package-swiper swiper mb-5">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/cumpleanos-1/800/500.jpg" alt="Cumpleaños 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/cumpleanos-2/800/500.jpg" alt="Cumpleaños 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/cumpleanos-3/800/500.jpg" alt="Cumpleaños 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:cake" width="20" class="text-purple-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">Cumpleaños</h3>
+                        <p class="text-slate-400 text-xs mt-1">Celebración divertida</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">$10,900</span><span class="text-slate-400 text-sm"> MXN</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-purple-400 mt-0.5 shrink-0"></iconify-icon>Ambiente festivo</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-purple-400 mt-0.5 shrink-0"></iconify-icon>Cócteles para todos</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-purple-400 mt-0.5 shrink-0"></iconify-icon>Ideal para reuniones privadas</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('Cumpleaños')" class="block text-center py-3 px-4 rounded-xl border border-white/10 hover:border-purple-500/50 hover:bg-purple-500/10 text-sm font-medium transition-all">Elegir este paquete</button>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col" onclick="openPackageModal('Despedida de soltero/a')">
+                    <div class="package-swiper swiper mb-5">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/despedida-1/800/500.jpg" alt="Despedida 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/despedida-2/800/500.jpg" alt="Despedida 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/despedida-3/800/500.jpg" alt="Despedida 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:glass-water" width="20" class="text-rose-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">Despedida de soltero/a</h3>
+                        <p class="text-slate-400 text-xs mt-1">Noche inolvidable</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">$13,900</span><span class="text-slate-400 text-sm"> MXN</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-rose-400 mt-0.5 shrink-0"></iconify-icon>Fiesta con energía</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-rose-400 mt-0.5 shrink-0"></iconify-icon>Coctelería divertida</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-rose-400 mt-0.5 shrink-0"></iconify-icon>Servicio personalizado</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('Despedida de soltero/a')" class="block text-center py-3 px-4 rounded-xl border border-white/10 hover:border-rose-500/50 hover:bg-rose-500/10 text-sm font-medium transition-all">Elegir este paquete</button>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col" onclick="openPackageModal('Gerencial')">
+                    <div class="package-swiper swiper mb-5">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/gerencial-1/800/500.jpg" alt="Gerencial 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/gerencial-2/800/500.jpg" alt="Gerencial 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/gerencial-3/800/500.jpg" alt="Gerencial 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:briefcase" width="20" class="text-sky-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">Gerencial</h3>
+                        <p class="text-slate-400 text-xs mt-1">Eventos corporativos</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">$16,900</span><span class="text-slate-400 text-sm"> MXN</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-sky-400 mt-0.5 shrink-0"></iconify-icon>Presentación elegante</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-sky-400 mt-0.5 shrink-0"></iconify-icon>Cócteles premium</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-sky-400 mt-0.5 shrink-0"></iconify-icon>Ideal para empresas</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('Gerencial')" class="block text-center py-3 px-4 rounded-xl border border-white/10 hover:border-sky-500/50 hover:bg-sky-500/10 text-sm font-medium transition-all">Elegir este paquete</button>
+                </div>
+
+                <div class="pricing-card glass-card rounded-2xl p-6 flex flex-col" onclick="openPackageModal('Otro tipo de evento')">
+                    <div class="package-swiper swiper mb-5">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/otro-evento-1/800/500.jpg" alt="Otro evento 1"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/otro-evento-2/800/500.jpg" alt="Otro evento 2"></div>
+                            <div class="swiper-slide"><img src="https://picsum.photos/seed/otro-evento-3/800/500.jpg" alt="Otro evento 3"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:star" width="20" class="text-indigo-400"></iconify-icon></div>
+                        <h3 class="text-lg font-semibold">Otro tipo de evento</h3>
+                        <p class="text-slate-400 text-xs mt-1">Cotización personalizada</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold">$0</span><span class="text-slate-400 text-sm"> MXN</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-indigo-400 mt-0.5 shrink-0"></iconify-icon>Adaptado a tu idea</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-indigo-400 mt-0.5 shrink-0"></iconify-icon>Opciones flexibles</li>
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300"><iconify-icon icon="lucide:check" width="16" class="text-indigo-400 mt-0.5 shrink-0"></iconify-icon>Atención personalizada</li>
+                    </ul>
+                    <button type="button" onclick="selectPackage('Otro tipo de evento')" class="block text-center py-3 px-4 rounded-xl border border-white/10 hover:border-indigo-500/50 hover:bg-indigo-500/10 text-sm font-medium transition-all">Elegir este paquete</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:thumbs-up" width="14" class="text-emerald-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-emerald-300">Lo que ofrecemos</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">Una experiencia <span class="gradient-text">completa</span></h2>
+                <p class="text-slate-400 max-w-xl mx-auto text-base font-light leading-relaxed">Todo lo que necesitas para una celebración perfecta, en un solo lugar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card glass-card rounded-2xl p-6 group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="lucide:wine" width="22" class="text-emerald-400"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Barras móviles</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm">Somos una empresa dedicada a barras móviles para eventos sociales y corporativos.</p>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-6 group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="lucide:palette" width="22" class="text-cyan-400"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Personalización</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm">Contamos con barra, insumos, personal creativo y opciones para personalizar según tu evento.</p>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-6 group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="lucide:music" width="22" class="text-amber-400"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Hora loca</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm">También ofrecemos hora loca para animar a tus invitados y hacer la fiesta más divertida.</p>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-6 group">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="lucide:snowflake" width="22" class="text-rose-400"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Hielo y cristalería</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm">Incluimos todo el hielo necesario y cristalería profesional para cada tipo de cóctel.</p>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-6 group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="lucide:users" width="22" class="text-purple-400"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Bartenders expertos</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm">Más de 15 bartenders profesionales con experiencia en eventos de todo tipo y escala.</p>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-6 group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="lucide:leaf" width="22" class="text-orange-400"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Garnitures frescos</h3>
+                    <p class="text-slate-300 leading-relaxed text-sm">Frutas frescas, hierbas y decoraciones tropicales para que cada trago sea una obra de arte.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 glass-card rounded-2xl p-6 sm:p-8 border border-amber-500/20 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 shimmer-line"></div>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-amber-300 flex items-center gap-2">
+                            <iconify-icon icon="lucide:flame" width="24" class="text-orange-400"></iconify-icon>
+                            Descuento especial
+                        </h3>
+                        <p class="text-slate-200 mt-2 leading-relaxed">De junio a julio tenemos <span class="font-bold text-white">30% de descuento</span> en todos nuestros paquetes. ¡No te lo pierdas!</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="promo-badge px-6 py-4 rounded-2xl text-black font-black text-sm sm:text-base uppercase tracking-[0.2em] border-2 border-white/80">30% OFF</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:camera" width="14" class="text-orange-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-orange-300">Galería</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Nuestros <span class="gradient-text">momentos</span></h2>
+                <p class="text-slate-400 max-w-lg mx-auto text-base font-light leading-relaxed">Cada evento es único. Mira lo que hemos creado para nuestros clientes.</p>
+            </div>
+            <div class="mosaic">
+                <div class="mosaic-item m-lg" onclick="openLightbox('https://picsum.photos/seed/mojito-tropical-fresh/1200/1200.jpg')">
+                    <img src="https://picsum.photos/seed/mojito-tropical-fresh/800/800.jpg" alt="Mojito tropical">
+                    <div class="zoom-icon w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                        <iconify-icon icon="lucide:zoom-in" width="20" class="text-white"></iconify-icon>
+                    </div>
+                </div>
+                <div class="mosaic-item" onclick="openLightbox('https://picsum.photos/seed/tequila-sunrise-glass/1200/1200.jpg')">
+                    <img src="https://picsum.photos/seed/tequila-sunrise-glass/400/400.jpg" alt="Tequila sunrise">
+                    <div class="zoom-icon w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                        <iconify-icon icon="lucide:zoom-in" width="18" class="text-white"></iconify-icon>
+                    </div>
+                </div>
+                <div class="mosaic-item m-tall" onclick="openLightbox('https://picsum.photos/seed/bartender-flair-show/800/1600.jpg')">
+                    <img src="https://picsum.photos/seed/bartender-flair-show/400/800.jpg" alt="Bartender flair">
+                    <div class="zoom-icon w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                        <iconify-icon icon="lucide:zoom-in" width="18" class="text-white"></iconify-icon>
+                    </div>
+                </div>
+                <div class="mosaic-item" onclick="openLightbox('https://picsum.photos/seed/clericot-frutas/1200/1200.jpg')">
+                    <img src="https://picsum.photos/seed/clericot-frutas/400/400.jpg" alt="Clericot">
+                    <div class="zoom-icon w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                        <iconify-icon icon="lucide:zoom-in" width="18" class="text-white"></iconify-icon>
+                    </div>
+                </div>
+                <div class="mosaic-item m-wide" onclick="openLightbox('https://picsum.photos/seed/tiki-bar-setup-event/1600/800.jpg')">
+                    <img src="https://picsum.photos/seed/tiki-bar-setup-event/800/400.jpg" alt="Tiki bar setup">
+                    <div class="zoom-icon w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+                        <iconify-icon icon="lucide:zoom-in" width="18" class="text-white"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightboxOverlay" class="lightbox-overlay" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-10" aria-label="Cerrar">
+            <iconify-icon icon="lucide:x" width="28"></iconify-icon>
+        </button>
+        <img id="lightboxImg" src="" alt="Imagen ampliada">
+    </div>
+
+    <section id="testimonios" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:message-circle-heart" width="14" class="text-rose-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-rose-300">Testimonios</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">Lo que dicen nuestros <span class="gradient-text">clientes</span></h2>
+                <p class="text-slate-400 max-w-lg mx-auto text-base font-light leading-relaxed">Más de 500 eventos nos respaldan. Conoce la experiencia de quienes ya confiaron en nosotros.</p>
+            </div>
+
+            <div class="swiper testimonial-swiper">
+                <div class="swiper-wrapper pb-12">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card glass-card rounded-2xl p-6 sm:p-8 h-full">
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                            </div>
+                            <p class="text-slate-200 leading-relaxed mb-6 text-sm sm:text-base">"La barra fue el punto central de nuestra boda. Los cócteles tropicales fueron un éxito total, los invitados no paraban de hablar de la experiencia. ¡100% recomendados!"</p>
+                            <div class="flex items-center gap-3 mt-auto">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center text-sm font-bold text-black">MR</div>
+                                <div>
+                                    <p class="text-sm font-semibold">María Rodríguez</p>
+                                    <p class="text-xs text-slate-400">Boda — Diciembre 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card glass-card rounded-2xl p-6 sm:p-8 h-full">
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                            </div>
+                            <p class="text-slate-200 leading-relaxed mb-6 text-sm sm:text-base">"Contratamos el paquete de 15 años y fue increíble. Los tragos sin alcohol para los jóvenes y los cócteles para los adultos fueron perfectos. La decoración tropical le dio un toque especial."</p>
+                            <div class="flex items-center gap-3 mt-auto">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center text-sm font-bold text-black">CL</div>
+                                <div>
+                                    <p class="text-sm font-semibold">Carolina López</p>
+                                    <p class="text-xs text-slate-400">15 años — Marzo 2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card glass-card rounded-2xl p-6 sm:p-8 h-full">
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                            </div>
+                            <p class="text-slate-200 leading-relaxed mb-6 text-sm sm:text-base">"Para nuestro evento corporativo necesitábamos algo elegante y profesional. El paquete Gerencial superó todas las expectativas. Los bartenders fueron impecables."</p>
+                            <div class="flex items-center gap-3 mt-auto">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center text-sm font-bold text-black">RG</div>
+                                <div>
+                                    <p class="text-sm font-semibold">Roberto García</p>
+                                    <p class="text-xs text-slate-400">Evento corporativo — Enero 2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card glass-card rounded-2xl p-6 sm:p-8 h-full">
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                            </div>
+                            <p class="text-slate-200 leading-relaxed mb-6 text-sm sm:text-base">"Mi despedida de soltera fue épica gracias a Tropical Tiki Bar. Los cócteles estaban deliciosos y la hora loca fue la cherry del pastel. ¡Todas mis amigas quieren contratarlos ya!"</p>
+                            <div class="flex items-center gap-3 mt-auto">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-orange-400 flex items-center justify-center text-sm font-bold text-black">AV</div>
+                                <div>
+                                    <p class="text-sm font-semibold">Andrea Vargas</p>
+                                    <p class="text-xs text-slate-400">Despedida — Febrero 2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card glass-card rounded-2xl p-6 sm:p-8 h-full">
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" width="16" class="text-amber-400"></iconify-icon>
+                            </div>
+                            <p class="text-slate-200 leading-relaxed mb-6 text-sm sm:text-base">"Celebré mi cumpleaños con el paquete y quedó espectacular. La barra móvil llegó puntual, los bartenders súper amables y los tragos riquísimos. ¡Repetiremos!"</p>
+                            <div class="flex items-center gap-3 mt-auto">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-yellow-400 flex items-center justify-center text-sm font-bold text-black">DM</div>
+                                <div>
+                                    <p class="text-sm font-semibold">Diego Mendoza</p>
+                                    <p class="text-xs text-slate-400">Cumpleaños — Abril 2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 px-6 relative">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:help-circle" width="14" class="text-indigo-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-indigo-300">Preguntas frecuentes</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">¿Tienes <span class="gradient-text">dudas</span>?</h2>
+                <p class="text-slate-400 max-w-lg mx-auto text-base font-light leading-relaxed">Resolvemos las preguntas más comunes sobre nuestro servicio.</p>
+            </div>
+
+            <div class="space-y-3">
+                <div class="faq-item glass-card rounded-xl overflow-hidden">
+                    <button class="faq-question w-full text-left px-6 py-5 flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+                        <span class="font-medium text-sm sm:text-base">¿Cuánto tiempo antes debo reservar?</span>
+                        <iconify-icon icon="lucide:chevron-down" width="18" class="faq-chevron text-slate-400 shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-300 text-sm leading-relaxed pb-5">Recomendamos reservar al menos 2-3 semanas antes del evento para garantizar disponibilidad. Sin embargo, si tu evento es pronto, contáctanos y haremos todo lo posible por acomodarte.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden">
+                    <button class="faq-question w-full text-left px-6 py-5 flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+                        <span class="font-medium text-sm sm:text-base">¿Qué incluye cada paquete?</span>
+                        <iconify-icon icon="lucide:chevron-down" width="18" class="faq-chevron text-slate-400 shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-300 text-sm leading-relaxed pb-5">Todos los paquetes incluyen: barra móvil decorada, hielo, cristalería profesional, garnitures frescos, bartenders capacitados y servicio completo. Cada paquete varía en cantidad de cócteles, duración del servicio y personal incluido.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden">
+                    <button class="faq-question w-full text-left px-6 py-5 flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+                        <span class="font-medium text-sm sm:text-base">¿Puedo personalizar el menú de cócteles?</span>
+                        <iconify-icon icon="lucide:chevron-down" width="18" class="faq-chevron text-slate-400 shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-300 text-sm leading-relaxed pb-5">¡Por supuesto! Puedes elegir de nuestra carta de más de 30 cócteles o pedir tragos personalizados. También ofrecemos opciones sin alcohol para eventos familiares o para menores de edad.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden">
+                    <button class="faq-question w-full text-left px-6 py-5 flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+                        <span class="font-medium text-sm sm:text-base">¿A qué zonas llegan?</span>
+                        <iconify-icon icon="lucide:chevron-down" width="18" class="faq-chevron text-slate-400 shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-300 text-sm leading-relaxed pb-5">Cubrimos toda la CDMX y área metropolitana. Para eventos fuera de esta zona, contáctanos para evaluar logística y costos de traslado.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden">
+                    <button class="faq-question w-full text-left px-6 py-5 flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+                        <span class="font-medium text-sm sm:text-base">¿Las bebidas las proporcionan ustedes?</span>
+                        <iconify-icon icon="lucide:chevron-down" width="18" class="faq-chevron text-slate-400 shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-300 text-sm leading-relaxed pb-5">Sí, nosotros llevamos todo: desde las bebidas alcohólicas y no alcohólicas hasta los garnitures, hielo y cristalería. Tú no tienes que preocuparte por nada.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden">
+                    <button class="faq-question w-full text-left px-6 py-5 flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+                        <span class="font-medium text-sm sm:text-base">¿Qué pasa si necesito más tiempo de servicio?</span>
+                        <iconify-icon icon="lucide:chevron-down" width="18" class="faq-chevron text-slate-400 shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-300 text-sm leading-relaxed pb-5">Podemos extender el servicio con hora extra. La hora adicional tiene un costo que se indica en tu cotización. ¡Nos quedamos hasta que la fiesta lo pida!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cotizacion" class="py-24 px-6 relative">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-1.5 mb-4">
+                    <iconify-icon icon="lucide:mail" width="14" class="text-amber-400"></iconify-icon>
+                    <span class="text-[11px] font-medium tracking-wide uppercase text-amber-300">Cotización</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">Solicita tu <span class="gradient-text">cotización</span></h2>
+                <p class="text-slate-400 max-w-lg mx-auto text-base font-light leading-relaxed">Completa los datos y te enviaremos la propuesta directo a nuestro WhatsApp.</p>
+            </div>
+
+            <div class="mb-6 glass-card rounded-2xl p-6 sm:p-8 border border-emerald-500/20 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 shimmer-line"></div>
+                <div class="absolute top-4 left-4 text-4xl brand-float">
+                    <iconify-icon icon="mdi:parrot" class="text-lime-300"></iconify-icon>
+                </div>
+                <div class="absolute bottom-4 right-4 text-4xl brand-float" style="animation-delay: -1.5s;">
+                    <iconify-icon icon="mdi:fish" class="text-cyan-300"></iconify-icon>
+                </div>
+
+                <div class="pl-12 pr-12 sm:pl-16 sm:pr-16">
+                    <h3 class="text-2xl font-bold mb-3">Lo que ofrecemos</h3>
+                    <p class="text-slate-300 leading-relaxed mb-4">Somos una empresa que se dedica a barras móviles. Contamos con barra, insumos, personal creativo y servicio personalizable. También ofrecemos hora loca para los invitados.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm flex items-center gap-1.5"><iconify-icon icon="lucide:wine" width="14" class="text-amber-400"></iconify-icon> Barras móviles</span>
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm flex items-center gap-1.5"><iconify-icon icon="lucide:package" width="14" class="text-amber-400"></iconify-icon> Insumos</span>
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm flex items-center gap-1.5"><iconify-icon icon="lucide:users" width="14" class="text-amber-400"></iconify-icon> Personal creativo</span>
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm flex items-center gap-1.5"><iconify-icon icon="lucide:palette" width="14" class="text-amber-400"></iconify-icon> Personalizable</span>
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm flex items-center gap-1.5"><iconify-icon icon="lucide:music" width="14" class="text-amber-400"></iconify-icon> Hora loca</span>
+                    </div>
+                    <div class="mt-5 p-4 rounded-xl bg-amber-500/15 border border-amber-400/30">
+                        <p class="font-semibold text-amber-200 flex items-center gap-2">
+                            <iconify-icon icon="lucide:flame" width="18" class="text-orange-400"></iconify-icon> Promoción especial
+                        </p>
+                        <p class="text-slate-100 mt-1">De junio a julio contamos con <span class="font-bold text-white">30% de descuento</span>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-form rounded-2xl p-8 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 opacity-60"></div>
+                <form id="quoteForm" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-2">
+                            <label for="nombre" class="block text-sm font-medium text-slate-300 mb-2">Nombre completo <span class="text-red-400">*</span></label>
+                            <input type="text" id="nombre" required placeholder="Tu nombre" class="form-input">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="nombreError">Este campo es requerido</p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="telefono" class="block text-sm font-medium text-slate-300 mb-2">Teléfono / WhatsApp de contacto <span class="text-red-400">*</span></label>
+                            <input type="tel" id="telefono" required placeholder="Tu número para contactarte" class="form-input">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="telefonoError">Ingresa un número válido</p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="tipoEvento" class="block text-sm font-medium text-slate-300 mb-2">Lugar del Evento <span class="text-red-400">*</span></label>
+                            <input type="text" id="tipoEvento" required placeholder="Ej. Salon del Club, Casa en la playa, Salón de eventos" class="form-input">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="tipoEventoError">Ingresa el lugar del evento</p>
+                        </div>
+                        <div>
+                            <label for="fecha" class="block text-sm font-medium text-slate-300 mb-2">Fecha del evento <span class="text-red-400">*</span></label>
+                            <input type="date" id="fecha" required class="form-input">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="fechaError">Selecciona una fecha</p>
+                        </div>
+                        <div>
+                            <label for="invitados" class="block text-sm font-medium text-slate-300 mb-2">Invitados estimados <span class="text-red-400">*</span></label>
+                            <input type="number" id="invitados" min="10" required placeholder="Ej. 120" class="form-input">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="invitadosError">Mínimo 10 invitados</p>
+                        </div>
+                        <div class="sm:col-span-2 relative">
+                            <label for="paquete" class="block text-sm font-medium text-slate-300 mb-2">Tipo de Evento <span class="text-red-400">*</span></label>
+                            <div class="relative">
+                                <select id="paquete" required class="form-input pr-10">
+                                    <option value="" disabled selected>Selecciona un paquete</option>
+                                    <option value="Bodas">Bodas</option>
+                                    <option value="15 años">15 años</option>
+                                    <option value="Buena llegada">Buena llegada</option>
+                                    <option value="Cumpleaños">Cumpleaños</option>
+                                    <option value="Despedida de soltero/a">Despedida de soltero/a</option>
+                                    <option value="Gerencial">Gerencial</option>
+                                    <option value="Otro tipo de evento">Otro tipo de evento</option>
+                                </select>
+                                <iconify-icon icon="lucide:chevron-down" width="18" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></iconify-icon>
+                            </div>
+                            <p class="text-red-400 text-xs mt-1 hidden" id="paqueteError">Selecciona un paquete</p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="mensaje" class="block text-sm font-medium text-slate-300 mb-2">Mensaje adicional <span class="text-slate-500">(opcional)</span></label>
+                            <textarea id="mensaje" rows="3" placeholder="Lugar exacto, preferencias de tragos, etc." class="form-input resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="mt-8 w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-semibold py-4 rounded-xl transition-all shadow-lg shadow-amber-500/25 text-sm tracking-wide flex items-center justify-center gap-2">
+                        <iconify-icon icon="mdi:whatsapp" width="20"></iconify-icon> Enviar a WhatsApp
+                    </button>
+
+                    <p class="text-center text-xs text-slate-500 mt-4">Al enviar, te redirigiremos a WhatsApp con tu cotización pre-llenada.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="toastContainer" class="fixed top-20 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <div id="packageModal" class="fixed inset-0 z-[200] hidden items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closePackageModal()"></div>
+        <div class="glass-modal relative w-full max-w-3xl rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto animate-scale-in">
+            <button onclick="closePackageModal()" class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors z-10">
+                <iconify-icon icon="lucide:x" width="24"></iconify-icon>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer class="glass-nav border-t border-white/5 mt-0">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="#inicio" class="flex items-center gap-2.5 mb-4">
+                        <iconify-icon icon="noto:tropical-drink" width="28" class="brand-float"></iconify-icon>
+                        <span class="text-lg font-semibold tracking-tight">Tropical Tiki Bar</span>
+                    </a>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed max-w-xs">Barras móviles de coctelería para eventos. Llevamos la experiencia tropical a tu celebración.</p>
+                    <div class="flex items-center gap-3 mt-5">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors" aria-label="Instagram"><iconify-icon icon="lucide:instagram" width="18" class="text-slate-300"></iconify-icon></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors" aria-label="Facebook"><iconify-icon icon="lucide:facebook" width="18" class="text-slate-300"></iconify-icon></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors" aria-label="TikTok"><iconify-icon icon="lucide:music-2" width="18" class="text-slate-300"></iconify-icon></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors" aria-label="WhatsApp"><iconify-icon icon="lucide:message-circle" width="18" class="text-slate-300"></iconify-icon></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 text-slate-200">Navegación</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#inicio" class="text-sm text-slate-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors">Paquetes</a></li>
+                        <li><a href="#servicios" class="text-sm text-slate-400 hover:text-white transition-colors">Lo que ofrecemos</a></li>
+                        <li><a href="#galeria" class="text-sm text-slate-400 hover:text-white transition-colors">Galería</a></li>
+                        <li><a href="#testimonios" class="text-sm text-slate-400 hover:text-white transition-colors">Testimonios</a></li>
+                        <li><a href="#cotizacion" class="text-sm text-slate-400 hover:text-white transition-colors">Cotización</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 text-slate-200">Contacto</h4>
+                    <ul class="space-y-2.5">
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><iconify-icon icon="lucide:phone" width="14" class="text-amber-400"></iconify-icon> +52 55 1234 5678</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><iconify-icon icon="lucide:mail" width="14" class="text-amber-400"></iconify-icon> hola@tropicaltikibar.com</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><iconify-icon icon="lucide:map-pin" width="14" class="text-amber-400"></iconify-icon> CDMX y Área Metropolitana</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><iconify-icon icon="lucide:clock" width="14" class="text-amber-400"></iconify-icon> Lun - Dom: 10am - 11pm</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 text-slate-200">Paquetes</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><iconify-icon icon="lucide:heart" width="12" class="text-emerald-400"></iconify-icon> Bodas</a></li>
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><iconify-icon icon="lucide:party-popper" width="12" class="text-cyan-400"></iconify-icon> 15 años</a></li>
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><iconify-icon icon="lucide:sun" width="12" class="text-amber-400"></iconify-icon> Buena llegada</a></li>
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><iconify-icon icon="lucide:cake" width="12" class="text-purple-400"></iconify-icon> Cumpleaños</a></li>
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><iconify-icon icon="lucide:glass-water" width="12" class="text-rose-400"></iconify-icon> Despedidas</a></li>
+                        <li><a href="#paquetes" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><iconify-icon icon="lucide:briefcase" width="12" class="text-sky-400"></iconify-icon> Gerencial</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-slate-500">© 2025 Tropical Tiki Bar. Todos los derechos reservados.</p>
+                <p class="text-xs text-slate-500">Hecho con <iconify-icon icon="noto:fire" width="12" class="inline align-[-2px]"></iconify-icon> en México</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // === Swipers ===
+        new Swiper('.hero-swiper', {
+            loop: true,
+            speed: 1200,
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            autoplay: { delay: 4500, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true }
+        });
+
+        document.querySelectorAll('.package-swiper').forEach((el) => {
+            new Swiper(el, {
+                loop: true,
+                autoplay: { delay: 2500, disableOnInteraction: false },
+                pagination: { el: el.querySelector('.swiper-pagination'), clickable: true }
+            });
+        });
+
+        new Swiper('.testimonial-swiper', {
+            loop: true,
+            speed: 800,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            pagination: { el: '.testimonial-swiper .swiper-pagination', clickable: true },
+            breakpoints: {
+                0: { slidesPerView: 1, spaceBetween: 20 },
+                640: { slidesPerView: 2, spaceBetween: 24 },
+                1024: { slidesPerView: 3, spaceBetween: 24 }
+            }
+        });
+
+        // === Mobile Menu ===
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden', !menuOpen);
+            menuIcon.setAttribute('icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('icon', 'lucide:menu');
+            });
+        });
+
+        // === Select Package ===
+        function selectPackage(name) {
+            const select = document.getElementById('paquete');
+            if (select) select.value = name;
+            document.getElementById('cotizacion').scrollIntoView({ behavior: 'smooth' });
+            closePackageModal();
+            showToast(`Paquete "${name}" seleccionado ✓`, 'success');
+        }
+
+        // === Toast ===
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = { success: 'bg-emerald-600', error: 'bg-red-600', info: 'bg-blue-600' };
+            const icons = { success: 'lucide:check-circle', error: 'lucide:alert-circle', info: 'lucide:info' };
+            toast.className = `toast ${colors[type]} text-white text-sm font-medium px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-2.5 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `<iconify-icon icon="${icons[type]}" width="18"></iconify-icon><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                toast.style.transition = 'all .3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // === Package Modal ===
+        const packageData = {
+            "Bodas": { title: "Bodas", text: "Elegancia, coctelería premium y una experiencia inolvidable para tu gran día.", bullets: ["Servicio elegante y personalizado", "Cócteles premium y tropicales", "Ideal para bodas de día o noche"], images: ["https://picsum.photos/seed/bodas-modal-1/900/500.jpg", "https://picsum.photos/seed/bodas-modal-2/900/500.jpg", "https://picsum.photos/seed/bodas-modal-3/900/500.jpg", "https://picsum.photos/seed/bodas-modal-4/900/500.jpg"] },
+            "15 años": { title: "15 años", text: "Una fiesta moderna, alegre y tropical para celebrar con estilo.", bullets: ["Ambiente juvenil y moderno", "Tragos sin alcohol y cocteles", "Decoración tropical"], images: ["https://picsum.photos/seed/quince-modal-1/900/500.jpg", "https://picsum.photos/seed/quince-modal-2/900/500.jpg", "https://picsum.photos/seed/quince-modal-3/900/500.jpg", "https://picsum.photos/seed/quince-modal-4/900/500.jpg"] },
+            "Buena llegada": { title: "Buena llegada", text: "Recibimiento especial con barra móvil y coctelería para sorprender desde el primer momento.", bullets: ["Recepción elegante", "Cócteles de bienvenida", "Atención personalizada"], images: ["https://picsum.photos/seed/bienvenida-modal-1/900/500.jpg", "https://picsum.photos/seed/bienvenida-modal-2/900/500.jpg", "https://picsum.photos/seed/bienvenida-modal-3/900/500.jpg", "https://picsum.photos/seed/bienvenida-modal-4/900/500.jpg"] },
+            "Cumpleaños": { title: "Cumpleaños", text: "Coctelería divertida y ambiente festivo para celebrar a lo grande.", bullets: ["Ambiente festivo", "Cócteles para todos", "Ideal para reuniones privadas"], images: ["https://picsum.photos/seed/cumple-modal-1/900/500.jpg", "https://picsum.photos/seed/cumple-modal-2/900/500.jpg", "https://picsum.photos/seed/cumple-modal-3/900/500.jpg", "https://picsum.photos/seed/cumple-modal-4/900/500.jpg"] },
+            "Despedida de soltero/a": { title: "Despedida de soltero/a", text: "Una noche divertida y llena de energía con barra móvil y cocteles especiales.", bullets: ["Fiesta con energía", "Coctelería divertida", "Servicio personalizado"], images: ["https://picsum.photos/seed/despedida-modal-1/900/500.jpg", "https://picsum.photos/seed/despedida-modal-2/900/500.jpg", "https://picsum.photos/seed/despedida-modal-3/900/500.jpg", "https://picsum.photos/seed/despedida-modal-4/900/500.jpg"] },
+            "Gerencial": { title: "Gerencial", text: "Ideal para eventos corporativos con una presentación elegante y servicio premium.", bullets: ["Presentación elegante", "Cócteles premium", "Ideal para empresas"], images: ["https://picsum.photos/seed/gerencial-modal-1/900/500.jpg", "https://picsum.photos/seed/gerencial-modal-2/900/500.jpg", "https://picsum.photos/seed/gerencial-modal-3/900/500.jpg", "https://picsum.photos/seed/gerencial-modal-4/900/500.jpg"] },
+            "Otro tipo de evento": { title: "Otro tipo de evento", text: "Adaptamos la experiencia a tu idea con una propuesta personalizada.", bullets: ["Adaptado a tu idea", "Opciones flexibles", "Atención personalizada"], images: ["https://picsum.photos/seed/otro-modal-1/900/500.jpg", "https://picsum.photos/seed/otro-modal-2/900/500.jpg", "https://picsum.photos/seed/otro-modal-3/900/500.jpg", "https://picsum.photos/seed/otro-modal-4/900/500.jpg"] }
+        };
+
+        let modalSwiper = null;
+
+        function openPackageModal(name) {
+            const data = packageData[name];
+            if (!data) return;
+
+            const modal = document.getElementById('packageModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="mb-5">
+                    <h3 class="text-3xl font-bold mb-2">${data.title}</h3>
+                    <p class="text-slate-300 leading-relaxed">${data.text}</p>
+                </div>
+                <div class="swiper package-modal-swiper rounded-2xl overflow-hidden mb-5">
+                    <div class="swiper-wrapper">
+                        ${data.images.map(img => `<div class="swiper-slide"><img src="${img}" class="w-full h-[260px] sm:h-[340px] object-cover" alt="${data.title}"></div>`).join('')}
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <div class="grid gap-3 mb-6">
+                    ${data.bullets.map(b => `<div class="flex items-center gap-2 text-sm text-slate-200"><iconify-icon icon="lucide:check" width="16" class="text-amber-400"></iconify-icon>${b}</div>`).join('')}
+                </div>
+                <button type="button" onclick="selectPackage('${name}')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-semibold py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+                    <iconify-icon icon="mdi:whatsapp" width="18"></iconify-icon> Elegir y enviar a WhatsApp
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            setTimeout(() => {
+                if (modalSwiper) modalSwiper.destroy(true, true);
+                modalSwiper = new Swiper('.package-modal-swiper', {
+                    loop: true,
+                    autoplay: { delay: 2200, disableOnInteraction: false },
+                    pagination: { el: '.package-modal-swiper .swiper-pagination', clickable: true }
+                });
+            }, 50);
+        }
+
+        function closePackageModal() {
+            const modal = document.getElementById('packageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // === Lightbox ===
+        function openLightbox(src) {
+            const overlay = document.getElementById('lightboxOverlay');
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const overlay = document.getElementById('lightboxOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closePackageModal();
+            }
+        });
+
+        // === FAQ ===
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+
+        // === Form Validation & Submission ===
+        function showFieldError(id, show) {
+            const errorEl = document.getElementById(id + 'Error');
+            const inputEl = document.getElementById(id);
+            if (errorEl) errorEl.classList.toggle('hidden', !show);
+            if (inputEl) inputEl.classList.toggle('error', show);
+        }
+
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let valid = true;
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const tipoEvento = document.getElementById('tipoEvento').value;
+            const fecha = document.getElementById('fecha').value;
+            const invitados = document.getElementById('invitados').value;
+            const paquete = document.getElementById('paquete').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            if (!nombre) { showFieldError('nombre', true); valid = false; } else { showFieldError('nombre', false); }
+            if (!telefono || telefono.length < 8) { showFieldError('telefono', true); valid = false; } else { showFieldError('telefono', false); }
+            if (!tipoEvento || tipoEvento.trim().length === 0) { showFieldError('tipoEvento', true); valid = false; } else { showFieldError('tipoEvento', false); }
+            if (!fecha) { showFieldError('fecha', true); valid = false; } else { showFieldError('fecha', false); }
+            if (!invitados || parseInt(invitados) < 10) { showFieldError('invitados', true); valid = false; } else { showFieldError('invitados', false); }
+            if (!paquete) { showFieldError('paquete', true); valid = false; } else { showFieldError('paquete', false); }
+
+            if (!valid) {
+                showToast('Por favor completa todos los campos requeridos.', 'error');
+                return;
+            }
+
+            const numeroDestino = "59160731816";
+            let textoWA = `*¡Hola Tropical Tiki Bar!* 🍹🌴\nQuiero solicitar una cotización:\n\n`;
+            textoWA += `*👤 Cliente:* ${nombre}\n`;
+            textoWA += `*📱 Contacto:* ${telefono}\n`;
+            textoWA += `*📍 Lugar del Evento:* ${tipoEvento}\n`;
+            textoWA += `*📅 Fecha:* ${fecha}\n`;
+            textoWA += `*👥 Invitados:* ${invitados} personas\n`;
+            textoWA += `*📦 Paquete:* ${paquete}\n`;
+            if (mensaje) textoWA += `\n*📝 Detalles adicionales:*\n${mensaje}`;
+
+            const urlWA = `https://api.whatsapp.com/send?phone=${numeroDestino}&text=${encodeURIComponent(textoWA)}`;
+
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '<iconify-icon icon="lucide:loader-2" width="20" class="animate-spin"></iconify-icon> Abriendo WhatsApp...';
+            btn.disabled = true;
+
+            showToast('Abriendo WhatsApp con tu cotización...', 'success');
+
+            setTimeout(() => {
+                window.open(urlWA, '_blank');
+                btn.innerHTML = '<iconify-icon icon="mdi:whatsapp" width="20"></iconify-icon> Enviar a WhatsApp';
+                btn.disabled = false;
+                this.reset();
+            }, 800);
+        });
+
+        // Real-time validation
+        ['nombre', 'telefono', 'tipoEvento', 'fecha', 'invitados', 'paquete'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => showFieldError(id, false));
+                el.addEventListener('change', () => showFieldError(id, false));
+            }
+        });
+
+        // === Nav Scroll Effect ===
+        const nav = document.getElementById('mainNav');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 40) {
+                nav.style.boxShadow = '0 8px 32px rgba(0,0,0,0.4)';
+                nav.style.background = 'rgba(0, 0, 0, 0.85)';
+            } else {
+                nav.style.boxShadow = 'none';
+                nav.style.background = '';
+            }
+
+            if (scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Active nav link
+            const sections = ['inicio', 'proceso', 'paquetes', 'servicios', 'galeria', 'testimonios', 'faq', 'cotizacion'];
+            let current = '';
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section && scrollY >= section.offsetTop - 120) {
+                    current = id;
+                }
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // === Counter Animation ===
+        function animateCounters() {
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const start = performance.now();
+
+                function update(now) {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = Math.floor(eased * target);
+                    if (progress < 1) requestAnimationFrame(update);
+                    else counter.textContent = target;
+                }
+
+                requestAnimationFrame(update);
+            });
+        }
+
+        // === Reveal on Scroll ===
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    entry.target.style.opacity = '1';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.pricing-card, .mosaic-item, .glass-form, .service-card, .process-step, .testimonial-card, .faq-item, .glass-card').forEach(el => {
+            if (!el.closest('#inicio') && !el.closest('#packageModal') && !el.closest('#lightboxOverlay')) {
+                el.style.opacity = '0';
+                revealObserver.observe(el);
+            }
+        });
+
+        // Counter observer
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const counterContainer = document.querySelector('.counter-value');
+        if (counterContainer) {
+            counterObserver.observe(counterContainer.closest('.flex'));
+        }
+
+        // === Set min date to today ===
+        const dateInput = document.getElementById('fecha');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+    </script>
+</body>
+</html>
